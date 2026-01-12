@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CC Auto Prestige | Passat CC</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* CSS INTÉGRÉ */
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Poppins:wght@300;400;600;900&display=swap');
+
+        :root {
+            --primary: #e11d48; /* Rouge sport */
+            --dark-bg: #050505;
+            --card-bg: #111111;
+            --text-light: #ffffff;
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: var(--text-light);
+            overflow-x: hidden;
+        }
+
+        /* Barre de Navigation */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .logo span { color: var(--primary); }
+
+        nav ul { display: flex; list-style: none; gap: 30px; }
+        nav ul li a { 
+            text-decoration: none; 
+            color: #fff; 
+            font-weight: 500; 
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+        nav ul li a:hover { color: var(--primary); }
+
+        /* Section Hero */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.8)), 
+                        url('https://images.unsplash.com/photo-1606148041040-595305f63964?auto=format&fit=crop&q=80&w=1920');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 5rem;
+            font-weight: 900;
+            margin-bottom: 10px;
+            letter-spacing: 5px;
+            animation: slideDown 1s ease;
+        }
+
+        .hero h1 span { color: var(--primary); text-shadow: 0 0 30px rgba(225, 29, 72, 0.5); }
+
+        .slogan {
+            font-size: 1.5rem;
+            font-style: italic;
+            font-weight: 300;
+            color: #ccc;
+            margin-bottom: 40px;
+            border-left: 4px solid var(--primary);
+            padding-left: 20px;
+            animation: fadeIn 2s ease;
+        }
+
+        .btn-main {
+            padding: 15px 40px;
+            background: var(--primary);
+            color: #fff;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 700;
+            text-transform: uppercase;
+            transition: var(--transition);
+            box-shadow: 0 10px 20px rgba(225, 29, 72, 0.3);
+        }
+
+        .btn-main:hover { transform: scale(1.1); box-shadow: 0 15px 30px rgba(225, 29, 72, 0.5); }
+
+        /* Section Attributs */
+        .specs { padding: 100px 10%; }
+        .section-title { 
+            text-align: center; 
+            font-size: 2.5rem; 
+            margin-bottom: 60px; 
+            font-family: 'Orbitron', sans-serif;
+        }
+        .section-title span { color: var(--primary); }
+
+        .grid-specs {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: var(--transition);
+        }
+
+        .card:hover { 
+            background: #1a1a1a; 
+            border-color: var(--primary);
+            transform: translateY(-10px);
+        }
+
+        .card i { font-size: 3rem; color: var(--primary); margin-bottom: 20px; }
+
+        /* Section Galerie Accordéon */
+        .gallery {
+            padding: 100px 5%;
+            background: #000;
+        }
+
+        .gallery-wrap {
+            display: flex;
+            height: 500px;
+            gap: 15px;
+        }
+
+        .item {
+            flex: 1;
+            background-size: cover;
+            background-position: center;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: flex 0.7s cubic-bezier(0.05, 0.61, 0.41, 0.95), filter 0.5s;
+            filter: grayscale(100%) brightness(0.6);
+            position: relative;
+        }
+
+        .item:hover {
+            flex: 5;
+            filter: grayscale(0%) brightness(1);
+        }
+
+        .item::after {
+            content: "Passat CC Detail";
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            color: white;
+            font-weight: bold;
+            opacity: 0;
+            transition: 0.3s;
+        }
+
+        .item:hover::after { opacity: 1; }
+
+        /* Sélecteur de Couleurs */
+        .configurator {
+            padding: 100px 10%;
+            text-align: center;
+        }
+
+        #car-view {
+            width: 100%;
+            max-width: 900px;
+            border-radius: 30px;
+            margin-bottom: 40px;
+            transition: 0.5s;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.8);
+        }
+
+        .color-options {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .dot {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 4px solid #333;
+            transition: 0.3s;
+        }
+
+        .dot.active { border-color: var(--primary); transform: scale(1.2); }
+
+        /* Animations */
+        @keyframes slideDown { from { transform: translateY(-50px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        footer {
+            padding: 50px;
+            text-align: center;
+            background: #000;
+            border-top: 1px solid #222;
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">CC<span> AUTO PRESTIGE</span></div>
+        <ul>
+            <li><a href="#home">Accueil</a></li>
+            <li><a href="#specs">Attributs</a></li>
+            <li><a href="#gallery">Design</a></li>
+            <li><a href="#config">Couleurs</a></li>
+        </ul>
+    </nav>
+
+    <header id="home" class="hero">
+        <h1>PASSAT <span>CC</span></h1>
+        <p class="slogan">« Quand l’élégance rencontre la performance »</p>
+        <a href="#specs" class="btn-main">Découvrir la bête</a>
+    </header>
+
+    <section id="specs" class="specs">
+        <h2 class="section-title">Attributs <span>Dominants</span></h2>
+        <div class="grid-specs">
+            <div class="card">
+                <i class="fas fa-bolt"></i>
+                <h3>Performance V6</h3>
+                <p>Moteur 3.6 FSI développant 300ch pour une maîtrise totale.</p>
+            </div>
+            <div class="card">
+                <i class="fas fa-couch"></i>
+                <h3>Luxe Absolu</h3>
+                <p>Intérieur cuir Nappa et finition aluminium brossé.</p>
+            </div>
+            <div class="card">
+                <i class="fas fa-eye"></i>
+                <h3>Ligne Coupé</h3>
+                <p>Un design aérodynamique sans compromis sur l'espace.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery" class="gallery">
+        <h2 class="section-title">Vision <span>Agressive</span></h2>
+        <div class="gallery-wrap">
+            <div class="item" style="background-image: url('https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?q=80&w=1000');"></div>
+            <div class="item" style="background-image: url('https://images.unsplash.com/photo-1494905998402-395d579af36f?q=80&w=1000');"></div>
+            <div class="item" style="background-image: url('https://images.unsplash.com/photo-1552519507-da3b142c6e3d?q=80&w=1000');"></div>
+            <div class="item" style="background-image: url('https://images.unsplash.com/photo-1580273916550-e323be2ae537?q=80&w=1000');"></div>
+        </div>
+    </section>
+
+    <section id="config" class="configurator">
+        <h2 class="section-title">Choisissez votre <span>Arme</span></h2>
+        <img src="https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?q=80&w=1000" id="car-view" alt="Passat CC">
+        <div class="color-options">
+            <div class="dot active" style="background: #000;" data-img="https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?q=80&w=1000"></div>
+            <div class="dot" style="background: #7a7a7a;" data-img="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?q=80&w=1000"></div>
+            <div class="dot" style="background: #002e63;" data-img="https://images.unsplash.com/photo-1494976388531-d1058494cdd8?q=80&w=1000"></div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 <strong>CC AUTO PRESTIGE</strong> - L'excellence automobile.</p>
+    </footer>
+
+    <script>
+        // SCRIPT INTERACTIF
+        const dots = document.querySelectorAll('.dot');
+        const mainImg = document.getElementById('car-view');
+
+        dots.forEach(dot => {
+            dot.addEventListener('click', () => {
+                // Gestion des classes
+                dots.forEach(d => d.classList.remove('active'));
+                dot.classList.add('active');
+
+                // Changement d'image avec effet de fondu
+                mainImg.style.opacity = '0.3';
+                setTimeout(() => {
+                    mainImg.src = dot.getAttribute('data-img');
+                    mainImg.style.opacity = '1';
+                }, 300);
+            });
+        });
+
+        // Effet de scroll sur la nav
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if(window.scrollY > 100) {
+                nav.style.padding = '10px 8%';
+                nav.style.background = '#000';
+            } else {
+                nav.style.padding = '20px 8%';
+                nav.style.background = 'rgba(0, 0, 0, 0.8)';
+            }
+        });
+    </script>
+</body>
+</html>
